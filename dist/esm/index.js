@@ -195,7 +195,15 @@ var CONFIG = {
           objectId: "0x53b6405d2672be1e73f8ddea1766dbda57f1fed677be58fbfedc9fdddaafdd26",
           initialSharedVersion: 437023773,
           mutable: true
-        }
+        },
+        rewarders: [
+          {
+            objectId: "0xec6d445fe5ebe7d26af724964329bce1e72e28455e437a28dfd3d1c5e474a6f6",
+            initialSharedVersion: 920579360,
+            mutable: true,
+            rewardSymbol: "vIOTA"
+          }
+        ]
       }
     },
     PSM_PACKAGE_ID: "0x3553aff52bad6b066d76bfe0d7a397772a83eb9bea8a8c9ae6b72d75c52defe3",
