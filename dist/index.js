@@ -116,12 +116,22 @@ var CONFIG = {
       mutable: false
     },
     STABILITY_POOL_TABLE_ID: "0x6dd808c50bab98757f7523562bdef7d33d506bb447ea9e708072bf13a5e29f02",
+    // Rewards moved from stIOTA to vIOTA on 2026-11-30. The stIOTA rewarders
+    // no longer emit but stay registered on chain (there is no remove), so
+    // every pool and stIOTA-vault tx must still update them, and they hold
+    // rewards users have yet to claim. Same for VAULT_MAP.stIOTA.rewarders.
     STABILITY_POOL_REWARDERS: [
       {
         objectId: "0xd34d8de1558ebd521382a92fa4824bb00cf97cdfaba2a0a9843f2e5a03b4e430",
         mutable: true,
         initialSharedVersion: 196762084,
         rewardSymbol: "stIOTA"
+      },
+      {
+        objectId: "0xaf3a78fa74cab4013c6d5e81d537d44fcfed05c6bf0cdcf588ce8302389826e2",
+        mutable: true,
+        initialSharedVersion: 920579359,
+        rewardSymbol: "vIOTA"
       }
     ],
     VAULT_MAP: {
@@ -154,6 +164,12 @@ var CONFIG = {
             initialSharedVersion: 196762083,
             mutable: true,
             rewardSymbol: "stIOTA"
+          },
+          {
+            objectId: "0xc4fb8eeae4cbe09db2e9de62f064156ac5cb76dba3ad22dfd2f78551c5c64d60",
+            initialSharedVersion: 920579359,
+            mutable: true,
+            rewardSymbol: "vIOTA"
           }
         ]
       },
