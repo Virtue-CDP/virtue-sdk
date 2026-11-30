@@ -310,6 +310,15 @@ export const CONFIG: Record<"mainnet" | "testnet", ConfigType> = {
           initialSharedVersion: 437023773,
           mutable: true,
         },
+        rewarders: [
+          {
+            objectId:
+              "0xec6d445fe5ebe7d26af724964329bce1e72e28455e437a28dfd3d1c5e474a6f6",
+            initialSharedVersion: 920579360,
+            mutable: true,
+            rewardSymbol: "vIOTA",
+          },
+        ],
       },
     },
 
