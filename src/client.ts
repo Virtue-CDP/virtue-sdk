@@ -1687,12 +1687,15 @@ export class VirtueClient {
       (this.config.STABILITY_POOL_REWARDERS ?? []).map((rewarder) => {
         const rewardType = this.config.COIN_TYPES[rewarder.rewardSymbol];
         this.transaction.moveCall({
-          target: `${this.config.INCENTIVE_PACKAGE_ID}::pool_incentive::update`,
+          // pool_incentive version 2: rewards are paid on the stake the
+          // rewarder recorded, and `update` (version 1) aborts
+          target: `${this.config.INCENTIVE_PACKAGE_ID}::pool_incentive::update_stake`,
           typeArguments: [rewardType],
           arguments: [
             registryObj,
             checker,
             this.transaction.sharedObjectRef(rewarder),
+            this.stabilityPoolObj(),
             clockObj,
           ],
         });

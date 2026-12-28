@@ -117,7 +117,7 @@ export const CONFIG: Record<"mainnet" | "testnet", ConfigType> = {
     STABILITY_POOL_PACKAGE_ID:
       "0xe50fa492446245d9dd4bc61641a4ab2e72cd1276703d6ae8e41377a046b0929b",
     INCENTIVE_PACKAGE_ID:
-      "0x86aa277cf34776edba2ccf29b2c61a1b49d652a34c5a2321e787ca717412fd10",
+      "0x0eeedfce38e6ae0069bc14210c45cdbbfbbecbf545b24111c4e9b31544772848",
     POINT_PACKAGE_ID:
       "0x1fcc755517ad561839bcfe7cda75459b39881d9d54a75ba972ed00d0b635fc93",
 
