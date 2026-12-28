@@ -39,7 +39,7 @@ var CONFIG = {
     ORACLE_PACKAGE_ID: "0x7eebbee92f64ba2912bdbfba1864a362c463879fc5b3eacc735c1dcb255cc2cf",
     CDP_PACKAGE_ID: "0xb0ca01917f84a07774397395467fc2d56de377fab9d603cb79b82f062d1f6e9a",
     STABILITY_POOL_PACKAGE_ID: "0xe50fa492446245d9dd4bc61641a4ab2e72cd1276703d6ae8e41377a046b0929b",
-    INCENTIVE_PACKAGE_ID: "0x86aa277cf34776edba2ccf29b2c61a1b49d652a34c5a2321e787ca717412fd10",
+    INCENTIVE_PACKAGE_ID: "0x0eeedfce38e6ae0069bc14210c45cdbbfbbecbf545b24111c4e9b31544772848",
     POINT_PACKAGE_ID: "0x1fcc755517ad561839bcfe7cda75459b39881d9d54a75ba972ed00d0b635fc93",
     CLOCK_OBJ: {
       objectId: "0x0000000000000000000000000000000000000000000000000000000000000006",
@@ -1806,12 +1806,15 @@ var VirtueClient = class _VirtueClient {
       (_nullishCoalesce(this.config.STABILITY_POOL_REWARDERS, () => ( []))).map((rewarder) => {
         const rewardType = this.config.COIN_TYPES[rewarder.rewardSymbol];
         this.transaction.moveCall({
-          target: `${this.config.INCENTIVE_PACKAGE_ID}::pool_incentive::update`,
+          // pool_incentive version 2: rewards are paid on the stake the
+          // rewarder recorded, and `update` (version 1) aborts
+          target: `${this.config.INCENTIVE_PACKAGE_ID}::pool_incentive::update_stake`,
           typeArguments: [rewardType],
           arguments: [
             registryObj,
             checker,
             this.transaction.sharedObjectRef(rewarder),
+            this.stabilityPoolObj(),
             clockObj
           ]
         });
